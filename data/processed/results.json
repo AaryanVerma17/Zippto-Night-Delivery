@@ -1,0 +1,53 @@
+{
+  "raw_rows": 340249,
+  "duplicate_rows_removed": 3702,
+  "utc_rows": 102224,
+  "test_rows_after_dedup": 900,
+  "delivered_orders": 316981,
+  "launch_orders": 173726,
+  "night_orders": 29343,
+  "day_orders": 144383,
+  "night_share": 0.16890390615106546,
+  "night_aov": 475.07597246361996,
+  "day_aov": 575.3007707278558,
+  "night_on_time": 0.8031216985311659,
+  "day_on_time": 0.6658401612378189,
+  "night_cm_per_order": -21.521774515216574,
+  "day_cm_per_order": 97.17427785265578,
+  "night_repeat_rate": 0.8571587867975022,
+  "night_refund_rate": 0.02718752410706824,
+  "day_refund_rate": 0.018103980846462954,
+  "store_nights": 896,
+  "night_store_cost_total": 2060800.0,
+  "experiment": [
+    {
+      "group": "control",
+      "assigned_users": 20902,
+      "night_orders": 13589,
+      "night_orders_per_user": 0.6501291742416994,
+      "night_conversion": 0.2117500717634676,
+      "night_aov": 474.54272205460296,
+      "night_cm_per_order": -8.314922703533206,
+      "night_cm_per_user": -5.405773831131602,
+      "all_orders_per_user": 4.071428571428571
+    },
+    {
+      "group": "free_delivery",
+      "assigned_users": 21098,
+      "night_orders": 15754,
+      "night_orders_per_user": 0.74670584889563,
+      "night_conversion": 0.21528106929566784,
+      "night_aov": 475.5359407134696,
+      "night_cm_per_order": -32.9136692257006,
+      "night_cm_per_user": -24.576829319446738,
+      "all_orders_per_user": 4.200635131292065
+    }
+  ],
+  "frequency_diff": 0.0965766746539306,
+  "frequency_ci_low": 0.06696001601422705,
+  "frequency_ci_high": 0.12619333329363416,
+  "frequency_p": 1.6609750493178342e-10,
+  "conversion_p": 0.3772794577213896,
+  "night_user_day_orders_avg": 3.4391168599464765,
+  "other_user_day_orders_avg": 3.9683000139801483
+}
