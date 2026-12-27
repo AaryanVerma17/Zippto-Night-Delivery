@@ -1,0 +1,9 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+data/raw/organization_dataset/
+data/processed/cleaned_delivered_orders.csv
+data/processed/launch_orders.csv
+data/processed/experiment_user_metrics.csv
