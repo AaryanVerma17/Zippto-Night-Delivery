@@ -1,5 +1,5 @@
 city,hour_band,orders,contribution_margin_per_order
-Bengaluru,Night (00-03),10070,-1.7691879642502586
+Bengaluru,Night (00-03),10070,-1.7691879642502355
 Bengaluru,Early AM (04-07),1432,100.87572374301676
 Bengaluru,Morning (08-11),8835,97.1868179286927
 Bengaluru,Afternoon (12-15),10203,99.61517069489366
@@ -20,6 +20,6 @@ Hyderabad,Late evening (20-23),6874,95.72308135001455
 Mumbai,Night (00-03),8973,-9.40840082469631
 Mumbai,Early AM (04-07),1340,96.5566428358209
 Mumbai,Morning (08-11),8002,97.79612879280178
-Mumbai,Afternoon (12-15),9387,98.51549523809524
-Mumbai,Evening (16-19),13445,97.32260127928599
+Mumbai,Afternoon (12-15),9387,98.51549523809527
+Mumbai,Evening (16-19),13445,97.32260127928598
 Mumbai,Late evening (20-23),12179,95.52093051974711
