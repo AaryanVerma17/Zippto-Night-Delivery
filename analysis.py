@@ -1,3 +1,5 @@
+"""Zippto Night Owl: reproducible data cleaning and analysis pipeline."""
+
 from __future__ import annotations
 
 import argparse
@@ -441,10 +443,18 @@ def main(data_dir: str | Path, output_dir: str | Path = "data/processed") -> dic
     if len(weekly_total) >= 3:
         from statsmodels.tsa.holtwinters import ExponentialSmoothing
         model = ExponentialSmoothing(
-            weekly_total, trend="add", seasonal=None,
+            weekly_total.to_numpy(dtype=float),
+            trend="add",
+            seasonal=None,
             initialization_method="estimated",
         ).fit()
-        forecast_values = model.forecast(4).clip(lower=0)
+        forecast_values = pd.Series(
+            np.clip(
+                np.asarray(model.forecast(4), dtype=float),
+                a_min=0,
+                a_max=None,
+            )
+        )
     elif len(weekly_total):
         forecast_values = pd.Series(
             [weekly_total.mean()] * 4,
@@ -457,18 +467,29 @@ def main(data_dir: str | Path, output_dir: str | Path = "data/processed") -> dic
         "forecast_night_orders": np.rint(forecast_values.to_numpy()).astype(int),
     })
 
-    # Daytime behaviour for customers who did and did not place a night order.
-    night_customer_ids = set(night_orders_for_weekly["customer_id"].dropna().unique())
-    day_orders_by_user = day.groupby("customer_id").size()
-    all_customer_ids = set(since["customer_id"].dropna().unique())
-    other_customer_ids = all_customer_ids - night_customer_ids
+    # Daytime behaviour across the complete assigned population.
+    # Keep assigned users with zero night or day orders in the denominator.
+    day_orders_by_user = (
+        day.groupby("customer_id")
+        .size()
+        .rename("day_orders")
+    )
+    assigned_day_metrics = (
+        user_metrics.set_index("customer_id")
+        .join(day_orders_by_user)
+    )
+    assigned_day_metrics["day_orders"] = (
+        assigned_day_metrics["day_orders"].fillna(0)
+    )
+
+    night_user_mask = assigned_day_metrics["night_orders"] > 0
     night_user_day_average = (
-        float(day_orders_by_user.reindex(list(night_customer_ids)).fillna(0).mean())
-        if night_customer_ids else float("nan")
+        float(assigned_day_metrics.loc[night_user_mask, "day_orders"].mean())
+        if night_user_mask.any() else float("nan")
     )
     other_user_day_average = (
-        float(day_orders_by_user.reindex(list(other_customer_ids)).fillna(0).mean())
-        if other_customer_ids else float("nan")
+        float(assigned_day_metrics.loc[~night_user_mask, "day_orders"].mean())
+        if (~night_user_mask).any() else float("nan")
     )
 
     # Save all reusable outputs for SQL, notebook and dashboard.
